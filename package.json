@@ -21,7 +21,7 @@
     "cspell": "cspell lint \"{apps,packages}/**/*.{js,ts,jsx,tsx,mjs,cjs,json,css,less,scss,vue,html,md}\"",
     "check": "turbo run typecheck && pnpm run lint && pnpm run fmt:check && pnpm run cspell",
     "fix": "pnpm run lint:fix && pnpm run fmt",
-    "preinstall": "pnpm dlx sync-node-version",
+    "preinstall": "pnpm dlx sync-node-version && node scripts/check-pnpm/index.ts",
     "postinstall": "pnpm -r exec rimraf .node-version && pnpm -F \"./{apps,packages}/*\" pkg delete engines && pnpm peers check",
     "prepare": "pnpm exec simple-git-hooks"
   },
