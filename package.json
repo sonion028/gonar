@@ -10,7 +10,7 @@
   "type": "module",
   "scripts": {
     "build": "turbo run build",
-    "clear": "pnpm -r exec rimraf {node_modules,dist,.turbo} && pnpm exec rimraf {node_modules,dist,.turbo}",
+    "clear": "pnpm -r exec rimraf node_modules/.cache dist .turbo && pnpm exec rimraf node_modules/.cache dist .turbo",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
     "lint": "oxlint apps/*/src packages/*/src",
