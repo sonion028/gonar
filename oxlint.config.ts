@@ -110,5 +110,17 @@ export default defineConfig({
         'react/require-render-return': 'deny', // Nursery 分类
       },
     },
+    {
+      // 构建/工具配置文件与脚本运行在 Node 环境，需要 node 全局变量（如 __dirname、process）
+      files: [
+        '**/*.config.{ts,js,mjs,mts}',
+        '**/vitest.config.base.ts',
+        '**/scripts/**/*.ts',
+        '**/tests/**/*.ts',
+      ],
+      env: {
+        node: true,
+      },
+    },
   ],
 });
