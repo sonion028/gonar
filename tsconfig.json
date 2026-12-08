@@ -1,4 +1,6 @@
 {
   "extends": "./tsconfig.base.json",
+  // 仅包含 Node 脚本与工具链配置，不需要 DOM 库
+  "compilerOptions": { "lib": ["ES2022"] },
   "include": ["scripts", "*.config.ts", "*.base.ts"]
 }

@@ -1,5 +1,5 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "extends": "../../tsconfig.json",
   // tests 与构建/测试工具链配置，与业务 src 解耦
   "include": ["tests", "*.config.ts"]
 }
