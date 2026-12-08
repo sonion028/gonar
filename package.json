@@ -12,7 +12,7 @@
     "build": "turbo run build",
     "clear": "pnpm -r exec rimraf node_modules/.cache dist .turbo && pnpm exec rimraf node_modules/.cache dist .turbo",
     "test": "turbo run test",
-    "typecheck": "turbo run typecheck",
+    "typecheck": "pnpm exec tsc --noEmit && turbo run typecheck",
     "lint": "oxlint packages apps scripts *.config.ts *.base.ts",
     "lint:fix": "oxlint --fix packages apps scripts *.config.ts *.base.ts",
     "lint:error": "oxlint --quiet packages apps scripts *.config.ts *.base.ts",

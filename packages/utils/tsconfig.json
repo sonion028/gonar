@@ -1,8 +1,10 @@
 {
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    // 增量编译：开启后 tsBuildInfoFile 缓存才会生效
+    "incremental": true,
     // 增量编译缓存位置
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo"
   },
-  "extends": "../../tsconfig.json",
   "include": ["src"]
 }

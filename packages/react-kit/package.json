@@ -41,7 +41,7 @@
   },
   "scripts": {
     "build": "tsdown",
-    "typecheck": "pnpm exec tsc --noEmit",
+    "typecheck": "pnpm exec tsc --noEmit && pnpm exec tsc -p tsconfig.node.json --noEmit",
     "test": "vitest --run"
   },
   "dependencies": {
