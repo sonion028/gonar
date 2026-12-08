@@ -37,6 +37,7 @@ export function lint_probe_react_jsx_key() {
  * 规则错误：react/jsx-no-duplicate-props
  */
 export function lint_probe_react_jsx_no_duplicate_props() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   return React.createElement('div', { id: 'a', id: 'b' });
 }
 
@@ -44,6 +45,7 @@ export function lint_probe_react_jsx_no_duplicate_props() {
  * 规则错误：react/jsx-no-undef
  */
 export function lint_probe_react_jsx_no_undef() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   return React.createElement(MissingReactComponentProbe);
 }
 
@@ -122,6 +124,7 @@ export function lint_probe_react_no_direct_mutation_state() {
  * 规则错误：react/no-find-dom-node
  */
 export function lint_probe_react_no_find_dom_node() {
+  // @ts-expect-error TS2345: 探针故意违反 lint 规则，此类型错误为预期
   ReactDOM.findDOMNode({});
 }
 
@@ -131,6 +134,7 @@ export function lint_probe_react_no_find_dom_node() {
 export function lint_probe_react_no_is_mounted() {
   class Probe extends React.Component {
     componentDidMount() {
+      // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
       this.isMounted();
     }
     render() {
@@ -162,6 +166,7 @@ export function lint_probe_react_no_string_refs() {
  * 规则错误：react/no-this-in-sfc
  */
 export function lint_probe_react_no_this_in_sfc() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   return this.props.value;
 }
 

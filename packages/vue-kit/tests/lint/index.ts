@@ -13,6 +13,7 @@ import {
   defineOptions,
   defineProps,
 } from 'vue';
+// @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
 import { ref } from '@vue/reactivity';
 declare const Vue: any;
 
@@ -56,6 +57,7 @@ export function lint_probe_vue_no_computed_properties_in_data() {
  * 规则错误：vue/no-deprecated-data-object-declaration
  */
 export function lint_probe_vue_no_deprecated_data_object_declaration() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   defineComponent({ data: { value: 1 } });
 }
 
@@ -79,6 +81,7 @@ export function lint_probe_vue_no_deprecated_destroyed_lifecycle() {
 export function lint_probe_vue_no_deprecated_events_api() {
   defineComponent({
     mounted() {
+      // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
       this.$on('event', () => undefined);
     },
   });
@@ -98,7 +101,9 @@ export function lint_probe_vue_no_deprecated_props_default_this() {
   defineComponent({
     props: {
       value: {
+        // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
         default() {
+          // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
           return this.other;
         },
       },
@@ -188,6 +193,7 @@ export function lint_probe_vue_no_reserved_props() {
  * 规则错误：vue/no-shared-component-data
  */
 export function lint_probe_vue_no_shared_component_data() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   defineComponent({ data: { value: 1 } });
 }
 
@@ -214,6 +220,7 @@ export function lint_probe_vue_no_side_effects_in_computed_properties() {
 export function lint_probe_vue_no_this_in_before_route_enter() {
   defineComponent({
     beforeRouteEnter() {
+      // @ts-expect-error TS2339: 探针故意违反 lint 规则，此类型错误为预期
       return this.value;
     },
   });
@@ -241,6 +248,7 @@ export function lint_probe_vue_prefer_import_from_vue() {
  * 规则错误：vue/require-prop-type-constructor
  */
 export function lint_probe_vue_require_prop_type_constructor() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   defineComponent({ props: { value: 'String' } });
 }
 
@@ -287,6 +295,7 @@ export function lint_probe_vue_return_in_computed_property() {
 export function lint_probe_vue_return_in_emits_validator() {
   defineComponent({
     emits: {
+      // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
       change(value) {
         void value;
       },
@@ -298,6 +307,7 @@ export function lint_probe_vue_return_in_emits_validator() {
  * 规则错误：vue/valid-define-emits
  */
 export function lint_probe_vue_valid_define_emits() {
+  // @ts-expect-error TS2322: 探针故意违反 lint 规则，此类型错误为预期
   defineEmits('change');
 }
 
@@ -305,6 +315,7 @@ export function lint_probe_vue_valid_define_emits() {
  * 规则错误：vue/valid-define-options
  */
 export function lint_probe_vue_valid_define_options() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   defineOptions({ props: { value: String } });
 }
 
@@ -312,6 +323,7 @@ export function lint_probe_vue_valid_define_options() {
  * 规则错误：vue/valid-define-props
  */
 export function lint_probe_vue_valid_define_props() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   defineProps('value');
 }
 
@@ -319,5 +331,6 @@ export function lint_probe_vue_valid_define_props() {
  * 规则错误：vue/valid-next-tick
  */
 export function lint_probe_vue_valid_next_tick() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   nextTick('not-a-function');
 }

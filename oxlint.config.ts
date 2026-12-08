@@ -1,7 +1,11 @@
 import { defineConfig } from 'oxlint';
 
 export default defineConfig({
-  ignorePatterns: ['**/dist/**', '**/node_modules/**'],
+  ignorePatterns: [
+    '**/dist/**',
+    '**/node_modules/**',
+    '**/utils/tests/lint/**',
+  ],
   env: {
     builtin: true,
   },

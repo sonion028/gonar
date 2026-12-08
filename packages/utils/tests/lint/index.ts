@@ -1,6 +1,10 @@
 /**
  * 规则错误：typescript/triple-slash-reference
  */
+// ts-ignore 用于压制指令级 TS6053（ts-expect-error 对 /// <reference> 这类诊断不生效，会报 Unused）。
+// 探针只验证 triple-slash-reference 规则的触发，目标文件无需真实存在，故不创建 missing.d.ts。
+// oxlint-disable-next-line typescript/ban-ts-comment
+// @ts-ignore
 /// <reference path="./missing.d.ts" />
 export function lint_probe_typescript_triple_slash_reference() {
   void 'triple-slash reference must stay before the first statement';
@@ -11,6 +15,7 @@ export function lint_probe_typescript_triple_slash_reference() {
  * 每个函数对应一条规则。
  */
 
+// @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
 import MissingDefaultProbe from '../../src/index';
 import * as MissingNamespaceProbe from '../../src/index';
 declare const value: any;
@@ -22,6 +27,7 @@ declare function callback(value: unknown): void;
 export function lint_probe_eslint_constructor_super() {
   class Base {}
   class Probe extends Base {
+    // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
     constructor() {}
   }
   void Probe;
@@ -41,6 +47,7 @@ export function lint_probe_eslint_for_direction() {
  */
 export function lint_probe_eslint_getter_return() {
   class Probe {
+    // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
     get value() {
       const local = 1;
       void local;
@@ -73,6 +80,7 @@ export function lint_probe_eslint_no_caller() {
  */
 export function lint_probe_eslint_no_class_assign() {
   class Probe {}
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   Probe = 1;
   void Probe;
 }
@@ -81,6 +89,7 @@ export function lint_probe_eslint_no_class_assign() {
  * 规则错误：eslint/no-compare-neg-zero
  */
 export function lint_probe_eslint_no_compare_neg_zero() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = 1 === -0;
   void probe;
 }
@@ -99,7 +108,9 @@ export function lint_probe_eslint_no_cond_assign() {
  * 规则错误：eslint/no-const-assign
  */
 export function lint_probe_eslint_no_const_assign() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = 1;
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   probe = 2;
 }
 
@@ -107,6 +118,7 @@ export function lint_probe_eslint_no_const_assign() {
  * 规则错误：eslint/no-constant-binary-expression
  */
 export function lint_probe_eslint_no_constant_binary_expression() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = {} || 'fallback';
   void probe;
 }
@@ -165,6 +177,7 @@ export function lint_probe_eslint_no_dupe_else_if() {
  * 规则错误：eslint/no-dupe-keys
  */
 export function lint_probe_eslint_no_dupe_keys() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = { value: 1, value: 2 };
   void probe;
 }
@@ -236,7 +249,9 @@ export function lint_probe_eslint_no_extra_boolean_cast() {
  * 规则错误：eslint/no-func-assign
  */
 export function lint_probe_eslint_no_func_assign() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   function probe() {}
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   probe = 1;
 }
 
@@ -244,6 +259,7 @@ export function lint_probe_eslint_no_func_assign() {
  * 规则错误：eslint/no-global-assign
  */
 export function lint_probe_eslint_no_global_assign() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   undefined = 1;
 }
 
@@ -251,6 +267,7 @@ export function lint_probe_eslint_no_global_assign() {
  * 规则错误：eslint/no-import-assign
  */
 export function lint_probe_eslint_no_import_assign() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   MissingNamespaceProbe.debounce = 1;
 }
 
@@ -275,6 +292,7 @@ export function lint_probe_eslint_no_irregular_whitespace() {
  * 规则错误：eslint/no-iterator
  */
 export function lint_probe_eslint_no_iterator() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = {}.__iterator__;
   void probe;
 }
@@ -299,6 +317,7 @@ export function lint_probe_eslint_no_misleading_character_class() {
  * 规则错误：eslint/no-new-native-nonconstructor
  */
 export function lint_probe_eslint_no_new_native_nonconstructor() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = new Symbol('probe');
   void probe;
 }
@@ -314,6 +333,7 @@ export function lint_probe_eslint_no_nonoctal_decimal_escape() {
  * 规则错误：eslint/no-obj-calls
  */
 export function lint_probe_eslint_no_obj_calls() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = Math();
   void probe;
 }
@@ -331,7 +351,9 @@ export function lint_probe_eslint_no_self_assign() {
  */
 export function lint_probe_eslint_no_setter_return() {
   const probe = {
+    // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
     set value(input) {
+      // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
       return input;
     },
   };
@@ -342,6 +364,7 @@ export function lint_probe_eslint_no_setter_return() {
  * 规则错误：eslint/no-shadow-restricted-names
  */
 export function lint_probe_eslint_no_shadow_restricted_names() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   function probe(undefined) {
     return undefined;
   }
@@ -363,6 +386,7 @@ export function lint_probe_eslint_no_this_before_super() {
   class Base {}
   class Probe extends Base {
     constructor() {
+      // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
       this.value = 1;
       super();
     }
@@ -375,6 +399,7 @@ export function lint_probe_eslint_no_this_before_super() {
  */
 export function lint_probe_eslint_no_unassigned_vars() {
   let probe;
+  // @ts-expect-error TS18048: 探针故意违反 lint 规则，此类型错误为预期
   probe + 1;
 }
 
@@ -401,6 +426,7 @@ export function lint_probe_eslint_no_unsafe_finally() {
  * 规则错误：eslint/no-unsafe-negation
  */
 export function lint_probe_eslint_no_unsafe_negation() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = (!1) in {};
   void probe;
 }
@@ -409,6 +435,7 @@ export function lint_probe_eslint_no_unsafe_negation() {
  * 规则错误：eslint/no-unsafe-optional-chaining
  */
 export function lint_probe_eslint_no_unsafe_optional_chaining() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = ({}?.missing)();
   void probe;
 }
@@ -434,6 +461,7 @@ export function lint_probe_eslint_no_unused_labels() {
  */
 export function lint_probe_eslint_no_unused_private_class_members() {
   class Probe {
+    // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
     #value = 1;
   }
   void Probe;
@@ -443,6 +471,7 @@ export function lint_probe_eslint_no_unused_private_class_members() {
  * 规则错误：eslint/no-unused-vars
  */
 export function lint_probe_eslint_no_unused_vars() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = 1;
 }
 
@@ -511,6 +540,7 @@ export function lint_probe_eslint_use_isnan() {
  * 规则错误：eslint/valid-typeof
  */
 export function lint_probe_eslint_valid_typeof() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = typeof value === 'strnig';
   void probe;
 }
@@ -526,6 +556,7 @@ export function lint_probe_import_default() {
  * 规则错误：import/namespace
  */
 export function lint_probe_import_namespace() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   MissingNamespaceProbe.notExported();
 }
 
@@ -569,6 +600,7 @@ export function lint_probe_jsdoc_no_defaults() {
   /**
    * @param {string} [value=default] probe
    */
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   function probe(value) {
     return value;
   }
@@ -638,6 +670,7 @@ export function lint_probe_jsdoc_require_yields() {
  */
 export function lint_probe_oxc_bad_array_method_on_arguments() {
   function probe() {
+    // @ts-expect-error TS2365: 探针故意违反 lint 规则，此类型错误为预期
     return arguments.map((value) => value);
   }
   void probe;
@@ -655,6 +688,7 @@ export function lint_probe_oxc_bad_char_at_comparison() {
  * 规则错误：oxc/bad-comparison-sequence
  */
 export function lint_probe_oxc_bad_comparison_sequence() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = 1 < 2 < 3;
   void probe;
 }
@@ -671,6 +705,7 @@ export function lint_probe_oxc_bad_min_max_func() {
  * 规则错误：oxc/bad-object-literal-comparison
  */
 export function lint_probe_oxc_bad_object_literal_comparison() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = value === {};
   void probe;
 }
@@ -679,6 +714,7 @@ export function lint_probe_oxc_bad_object_literal_comparison() {
  * 规则错误：oxc/bad-replace-all-arg
  */
 export function lint_probe_oxc_bad_replace_all_arg() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = 'aaa'.replaceAll(/a/, '$&');
   void probe;
 }
@@ -697,6 +733,7 @@ export function lint_probe_oxc_const_comparisons() {
 export function lint_probe_oxc_double_comparisons() {
   const x = 1;
   const y = 2;
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = x === y || x < y;
   void probe;
 }
@@ -728,6 +765,7 @@ export function lint_probe_oxc_number_arg_out_of_range() {
  * 规则错误：oxc/only-used-in-recursion
  */
 export function lint_probe_oxc_only_used_in_recursion() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   function probe(value) {
     return probe(value);
   }
@@ -752,6 +790,7 @@ export function lint_probe_promise_no_callback_in_promise() {
  * 规则错误：promise/no-new-statics
  */
 export function lint_probe_promise_no_new_statics() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = new Promise.resolve(1);
   void probe;
 }
@@ -760,6 +799,7 @@ export function lint_probe_promise_no_new_statics() {
  * 规则错误：promise/valid-params
  */
 export function lint_probe_promise_valid_params() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   Promise.resolve(1, 2);
 }
 
@@ -793,6 +833,7 @@ export function lint_probe_typescript_no_base_to_string() {
  * 规则错误：typescript/no-duplicate-enum-values
  */
 export function lint_probe_typescript_no_duplicate_enum_values() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   enum Probe {
     A = 'same',
     B = 'same',
@@ -861,6 +902,7 @@ export function lint_probe_typescript_no_misused_new() {
  * 规则错误：typescript/no-misused-spread
  */
 export function lint_probe_typescript_no_misused_spread() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const probe = [...42];
   void probe;
 }
@@ -885,6 +927,7 @@ export function lint_probe_typescript_no_redundant_type_constituents() {
  * 规则错误：typescript/no-this-alias
  */
 export function lint_probe_typescript_no_this_alias() {
+  // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
   const self = this;
   void self;
 }
@@ -894,6 +937,7 @@ export function lint_probe_typescript_no_this_alias() {
  */
 export function lint_probe_typescript_no_unnecessary_parameter_property_assignment() {
   class Probe {
+    // @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
     constructor(public value: string) {
       this.value = value;
     }
@@ -960,6 +1004,7 @@ export function lint_probe_typescript_prefer_as_const() {
 export function lint_probe_typescript_prefer_namespace_keyword() {
   void 'module declaration below belongs to this probe';
 }
+// @ts-expect-error undefined: 探针故意违反 lint 规则，此类型错误为预期
 declare module LintProbePreferNamespaceKeyword {}
 
 /**

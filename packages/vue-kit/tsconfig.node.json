@@ -1,11 +1,20 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    // tests 含引用 .vue 的测试文件，与 app 配置保持一致
+    "jsx": "preserve",
+    "jsxImportSource": "vue",
+
+    // 测试可能 import src，与 app 配置保持一致
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+
     // 增量编译：开启后 tsBuildInfoFile 缓存才会生效
     "incremental": true,
     // 增量编译缓存位置
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
   },
   // tests 与构建/测试工具链配置，与业务 src 解耦
-  "include": ["tests", "*.config.ts"]
+  "include": ["tests", "types", "*.config.ts"]
 }
