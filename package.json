@@ -10,8 +10,8 @@
   "type": "module",
   "scripts": {
     "build": "turbo run build",
-    "clear": "pnpm -r exec rimraf node_modules/.cache dist .turbo && pnpm exec rimraf node_modules/.cache dist .turbo",
     "test": "turbo run test",
+    "clear": "pnpm -r --include-workspace-root exec rimraf node_modules/.cache node_modules/.tmp dist .turbo",
     "typecheck": "pnpm exec tsc --noEmit && turbo run typecheck",
     "lint": "oxlint packages apps scripts *.config.ts *.base.ts",
     "lint:fix": "oxlint --fix packages apps scripts *.config.ts *.base.ts",
