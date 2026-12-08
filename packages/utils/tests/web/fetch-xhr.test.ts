@@ -155,11 +155,11 @@ describe('fetchXHR', () => {
   });
 
   it('sends null body for GET and HEAD requests', async () => {
-    fetchXHR('/api', { method: 'GET', body: 'ignored' });
+    void fetchXHR('/api', { method: 'GET', body: 'ignored' });
     await Promise.resolve();
     expect(getXhr(0).sentBody).toBeNull();
 
-    fetchXHR('/api', { method: 'HEAD', body: 'ignored' });
+    void fetchXHR('/api', { method: 'HEAD', body: 'ignored' });
     await Promise.resolve();
     expect(getXhr(1).sentBody).toBeNull();
   });
@@ -185,7 +185,7 @@ describe('fetchXHR', () => {
     const onUploadProgress = vi.fn();
     const onDownloadProgress = vi.fn();
 
-    fetchXHR('/progress', { onUploadProgress, onDownloadProgress });
+    void fetchXHR('/progress', { onUploadProgress, onDownloadProgress });
     const xhr = getXhr();
     const event = new ProgressEvent('progress', { loaded: 1, total: 2 });
 

@@ -4,7 +4,8 @@ export default defineConfig({
   ignorePatterns: [
     '**/dist/**',
     '**/node_modules/**',
-    '**/utils/tests/lint/**',
+    // 各包 tests/lint 下是故意构造的 lint 错误用例，用于验证规则生效，全部忽略
+    '**/tests/lint/**',
   ],
   env: {
     builtin: true,

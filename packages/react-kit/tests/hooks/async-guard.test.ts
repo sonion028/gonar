@@ -34,7 +34,7 @@ describe('useAsyncActionLock', () => {
     const [, handler] = result.current;
 
     await act(async () => {
-      handler();
+      void handler();
     });
 
     expect(asyncAction).toHaveBeenCalledTimes(1);
@@ -53,7 +53,7 @@ describe('useAsyncActionLock', () => {
     const [, handler] = result.current;
 
     act(() => {
-      handler();
+      void handler();
     });
 
     expect(result.current[0]).toBe(true);
@@ -79,9 +79,9 @@ describe('useAsyncActionLock', () => {
     const [, handler] = result.current;
 
     act(() => {
-      handler();
-      handler();
-      handler();
+      void handler();
+      void handler();
+      void handler();
     });
 
     expect(asyncAction).toHaveBeenCalledTimes(1);
@@ -128,7 +128,7 @@ describe('useAsyncActionLock', () => {
     const [, handler] = result.current;
 
     act(() => {
-      handler();
+      void handler();
     });
 
     expect(onChange).toHaveBeenCalledWith(true);
@@ -222,8 +222,8 @@ describe('useAsyncActionLock', () => {
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
 
     act(() => {
-      handler();
-      handler();
+      void handler();
+      void handler();
     });
 
     expect(logSpy).toHaveBeenCalledWith('custom warning message');

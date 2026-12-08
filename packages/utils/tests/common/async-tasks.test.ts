@@ -129,10 +129,10 @@ describe('createMicroQueueScheduler', () => {
     const scheduler = createMicroQueueScheduler();
     const calls: number[] = [];
 
-    scheduler(() => calls.push(1));
-    scheduler(() => {
+    void scheduler(() => calls.push(1));
+    void scheduler(() => {
       calls.push(2);
-      scheduler(() => calls.push(3));
+      void scheduler(() => calls.push(3));
     });
 
     expect(calls).toEqual([]);
