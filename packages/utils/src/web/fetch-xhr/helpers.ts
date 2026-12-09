@@ -80,9 +80,9 @@ class MyDOMException extends Error {
 }
 
 /** 无 DOMException 环境，使用自定义 DOMException 类避免报错 */
-if (typeof DOMException === 'undefined') {
+if (typeof globalThis.DOMException === 'undefined') {
   // oxlint-disable-next-line no-global-assign
-  DOMException = MyDOMException as unknown as typeof DOMException;
+  globalThis.DOMException = MyDOMException as unknown as typeof DOMException;
 }
 
 /**
