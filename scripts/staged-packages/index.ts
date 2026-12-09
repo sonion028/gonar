@@ -1,22 +1,30 @@
-import { spawnSync } from 'node:child_process';
-import { getSubPackagePaths } from './utils.ts';
+import { relative } from 'node:path';
 
-// lint-staged 会把匹配 glob 的暂存文件路径追加到本脚本参数后面，直接从这里拿
-const files: string[] = process.argv.slice(2);
-const subPackages: Set<string> = getSubPackagePaths(files);
+// 转相对路径
+const toRelativePath = (file: string) =>
+  relative(process.cwd(), file).replaceAll('\\', '/');
 
-// 没有子包文件（如只改了根目录文件）时直接跳过，不跑 turbo
-if (!subPackages.size) process.exit(0);
+// 相对路径列表 和 获取子包路径
+const getSubPackagePaths = (files: string[]) => {
+  const relativePathFiles = files.map(toRelativePath);
+  const subPackagePaths = relativePathFiles.reduce((pre, cur) => {
+    const match = cur.match(/^(packages|apps)\/([^/]+)\//);
+    match?.length && pre.add(`${match[1]}/${match[2]}`);
+    return pre;
+  }, new Set<string>());
+  return {
+    relativePathFiles,
+    subPackagePaths,
+  };
+};
 
-// 从根目录跑 turbo，typecheck 有 dependsOn: ^build 会先构建依赖子包
-const filters: string[] = [...subPackages].map((p) => `--filter=./${p}`);
-// win32 下 spawn 需要 shell:true 才能找到 pnpm.cmd
-const res = spawnSync(
-  'pnpm',
-  ['exec', 'turbo', 'run', 'typecheck', ...filters],
-  {
-    stdio: 'inherit',
-    shell: process.platform === 'win32',
-  }
-);
-process.exit(res.status ?? 1);
+// 生成tsc检查命令
+export const getStagedPackagesTscCmd = (files: string[]) => {
+  const { subPackagePaths } = getSubPackagePaths(files);
+  if (!subPackagePaths.size) return [];
+  const paths = [...subPackagePaths];
+  // 单个子包不支持大括号写法
+  const filters = `"./${paths.length === 1 ? paths[0] : `{${paths.join(',')}}`}"`;
+  // 使用turbo跑子包typecheck命令，能先构建依赖子包，不用别名类型检查也正常
+  return [`pnpm --filter ${filters} exec turbo run typecheck`];
+};
