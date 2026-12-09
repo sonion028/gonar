@@ -28,7 +28,8 @@
     "./common": {
       "import": "./dist/common.es.js",
       "types": "./dist/types/common/index.d.ts"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "scripts": {
     "build": "tsdown",
