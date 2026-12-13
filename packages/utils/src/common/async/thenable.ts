@@ -1,4 +1,4 @@
-type SafeAwaitResult<T> = [true, null, T] | [false, Error, null];
+export type SafeAwaitResult<T> = [true, null, T] | [false, Error, null];
 
 /**
  * @author sonion
