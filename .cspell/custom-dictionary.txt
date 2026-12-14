@@ -1,13 +1,12 @@
 Abramov
 Behaviour
 esbuild
-gonar
+tonar
 noopener
 noreferrer
 oxfmt
 oxlint
 sonion
-tonar
 tsgolint
 Uncapitalize
 unstub

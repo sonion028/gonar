@@ -52,5 +52,5 @@ pnpm add @tonar/vue-kit
 
 MIT © Sonion
 
-欢迎 [Pull Requests](https://github.com/sonion028/gonar/pulls) 和 [Issues](https://github.com/sonion028/gonar/issues)  
-源码仓库：[https://github.com/sonion028/gonar](https://github.com/sonion028/gonar)
+欢迎 [Pull Requests](https://github.com/sonion028/tonar/pulls) 和 [Issues](https://github.com/sonion028/tonar/issues)  
+源码仓库：[https://github.com/sonion028/tonar](https://github.com/sonion028/tonar)

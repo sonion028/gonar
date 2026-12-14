@@ -3,10 +3,10 @@
   "version": "0.0.1",
   "private": true,
   "description": "Tonar: A TypeScript-first ESM monorepo for framework-agnostic utilities plus React and Vue UI toolkits.",
-  "bugs": "https://github.com/sonion028/gonar/issues",
+  "bugs": "https://github.com/sonion028/tonar/issues",
   "license": "MIT",
   "author": "sonion",
-  "repository": "https://github.com/sonion028/gonar",
+  "repository": "https://github.com/sonion028/tonar",
   "type": "module",
   "scripts": {
     "build": "turbo run build",
