@@ -8,10 +8,10 @@
     "hooks",
     "react"
   ],
-  "bugs": "https://github.com/sonion028/gonar/issues",
+  "bugs": "https://github.com/sonion028/tonar/issues",
   "license": "MIT",
   "author": "sonion",
-  "repository": "https://github.com/sonion028/gonar",
+  "repository": "https://github.com/sonion028/tonar",
   "files": [
     "dist",
     "package.json",
