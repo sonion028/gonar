@@ -3,6 +3,7 @@
   "editor.formatOnSave": true,
   // 格式化配置
   "oxc.fmt.configPath": "oxfmt.config.ts",
+  "oxc.configPath": "oxlint.config.ts",
   // 必须用 per-language 指定，否则会被用户级设置中的 defaultFormatter 覆盖
   // Cmd+Shift+P → Preferences: Open User Settings (JSON) 可查看用户级设置
   // 工作区 per-language > 用户 per-language > 工作区 全局 > 用户 全局
@@ -16,6 +17,9 @@
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[typescriptreact]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[vue]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[html]": {
@@ -34,10 +38,18 @@
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
 
-  // 保存时自动修复 lint 错误
+  // 保存时自动修复 eslint 错误
   "editor.codeActionsOnSave": {
-    "source.fixAll.oxlint": "explicit"
+    "source.fixAll.eslint": "explicit"
   },
+  // 需要检查的文件类型
+  "eslint.validate": [
+    "vue",
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
 
   // JSDoc 注释配置
   "fileheader.configObj": {

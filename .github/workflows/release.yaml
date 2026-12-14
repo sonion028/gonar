@@ -38,6 +38,8 @@ jobs:
         uses: ./.github/actions/env-setup # 引入 环境准备
       - name: 基础检查
         uses: ./.github/actions/base-check # 引入 基础检查
+      - name: monorepo处理
+        uses: ./.github/actions/monorepo # 引入 monorepo 处理 action
 
       # 找到上一个 tag
       - name: 获取上一个 Tag
@@ -110,11 +112,12 @@ jobs:
       - name: 创建 GitHub Release 记录
         uses: softprops/action-gh-release@v2
         with:
-          name: Release ${{ github.ref_name }}
+          name: Release ${{ github.ref_name }} [Monorepo]
           tag_name: ${{ github.ref_name }}
           body: |
             🎉 Auto-generated Release
             - Release Version: ${{ github.ref_name }}
             - Commit SHA: ${{ github.sha }}
+            - Channel: ${{ contains(github.ref_name, '-') && 'Beta' || 'Stable' }}
           draft: false
-          prerelease: false
+          prerelease: ${{ contains(github.ref_name, '-') }}
