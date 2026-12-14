@@ -1,5 +1,5 @@
 name: Common Checks
-description: 运行 TypeScript 编译检查和 ESLint 检查
+description: 运行 TypeScript 编译检查和 Oxlint 检查
 
 runs:
   using: composite
@@ -9,22 +9,22 @@ runs:
       shell: bash
       run: |
         echo "开始安装依赖..."
-        pnpm install --frozen-lockfile --verbose
+        pnpm ci
         echo "依赖安装完成 ✅"
 
     # TypeScript 编译检查
     - name: TypeScript 检查
       shell: bash
       run: |
-        echo "运行 tsc 检查..."
-        pnpm exec tsc --noEmit
-        echo "tsc 检查通过 ✅"
+        echo "运行 typecheck 检查..."
+        pnpm run typecheck
+        echo "typecheck 检查通过 ✅"
 
     # Lint 检查
-    - name: ESLint 检查
+    - name: Oxlint 检查
       shell: bash
       run: |
-        echo "运行 ESLint 检查..."
+        echo "运行 Oxlint 检查..."
         pnpm run lint
         echo "Lint 检查通过 ✅"
     - name: Oxfmt 检查

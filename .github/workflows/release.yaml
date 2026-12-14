@@ -25,19 +25,21 @@ jobs:
           fetch-depth: 0 # 拉取完整历史。当仓库历史多时可能变慢，可考虑用 GitHub API compare 优化
 
       # 推送 tag  github.event.base_ref不稳定，可能没有值
-      - name: 验证 Tag 在 main 分支上
+      - name: 验证 Tag 在 monorepo 分支上
         run: |
-          git fetch origin main
-          if ! git merge-base --is-ancestor ${{ github.sha }} origin/main; then
-            echo "错误：Tag ${{ github.ref_name }} 不在 main 分支上"
+          git fetch origin monorepo
+          if ! git merge-base --is-ancestor ${{ github.sha }} origin/monorepo; then
+            echo "错误：Tag ${{ github.ref_name }} 不在 monorepo 分支上"
             exit 1
           fi
-          echo "Tag 在 main 分支上 ✅"
+          echo "Tag 在 monorepo 分支上 ✅"
 
       - name: 准备环境
         uses: ./.github/actions/env-setup # 引入 环境准备
       - name: 基础检查
         uses: ./.github/actions/base-check # 引入 基础检查
+      - name: monorepo处理
+        uses: ./.github/actions/monorepo # 引入 monorepo 处理 action
 
       # 找到上一个 tag
       - name: 获取上一个 Tag
@@ -110,11 +112,12 @@ jobs:
       - name: 创建 GitHub Release 记录
         uses: softprops/action-gh-release@v2
         with:
-          name: Release ${{ github.ref_name }}
+          name: Release ${{ github.ref_name }} [Monorepo]
           tag_name: ${{ github.ref_name }}
           body: |
             🎉 Auto-generated Release
             - Release Version: ${{ github.ref_name }}
             - Commit SHA: ${{ github.sha }}
+            - Channel: Beta
           draft: false
-          prerelease: false
+          prerelease: ${{ contains(github.ref_name, '-') }}

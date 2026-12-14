@@ -1,0 +1,45 @@
+{
+  "name": "@tonar/utils",
+  "version": "0.0.1",
+  "private": false,
+  "description": "@tonar/utils: Framework-agnostic TypeScript utilities for async control, events, object conversion, browser downloads, XHR-based fetch, and animation-frame timers.",
+  "keywords": [
+    "utils"
+  ],
+  "bugs": "https://github.com/sonion028/gonar/issues",
+  "license": "MIT",
+  "author": "sonion",
+  "repository": "https://github.com/sonion028/gonar",
+  "files": [
+    "dist",
+    "package.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "module": "dist/index.es.js",
+  "types": "dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.es.js",
+      "types": "./dist/types/index.d.ts"
+    },
+    "./common": {
+      "import": "./dist/common.es.js",
+      "types": "./dist/types/common/index.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest --run",
+    "typecheck": "pnpm exec tsc --noEmit && pnpm exec tsc -p tsconfig.node.json --noEmit"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "onFail": "error"
+    }
+  }
+}

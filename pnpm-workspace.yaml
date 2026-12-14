@@ -2,9 +2,8 @@ allowBuilds:
   "@parcel/watcher": true
   esbuild: false
   simple-git-hooks: true
-minimumReleaseAge: 0 # 小时
+packages:
+  - "packages/*"
+minimumReleaseAge: 2880 # 分钟
+autoInstallPeers: true
 strictPeerDependencies: true
-
-# v10.x
-onlyBuiltDependencies:
-  - simple-git-hooks

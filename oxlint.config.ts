@@ -1,7 +1,12 @@
 import { defineConfig } from 'oxlint';
 
 export default defineConfig({
-  ignorePatterns: ['**/dist/**', '**/node_modules/**'],
+  ignorePatterns: [
+    '**/dist/**',
+    '**/node_modules/**',
+    // 各包 tests/lint 下是故意构造的 lint 错误用例，用于验证规则生效，全部忽略
+    '**/tests/lint/**',
+  ],
   env: {
     builtin: true,
   },
@@ -14,7 +19,7 @@ export default defineConfig({
   },
   overrides: [
     {
-      files: ['**/*.{ts,tsx,js,jsx}'],
+      files: ['**/*.{ts,tsx,js,jsx,vue}'],
       env: {
         es2020: true,
         browser: true,
@@ -31,6 +36,10 @@ export default defineConfig({
         'no-array-constructor': 'deny', // Pedantic 分类
         'no-empty': 'deny', // Restriction 分类
         'no-regex-spaces': 'deny', // Restriction 分类
+        'no-var': 'deny', // Restriction 分类
+        'no-undef': 'deny', // Nursery 分类
+        'no-useless-assignment': 'deny', // Nursery 分类
+        'prefer-const': 'deny', // Style 分类
         curly: 'allow', // Style 分类
         // 👆 eslint插件（内置）
         'typescript/ban-ts-comment': 'error', // Pedantic 分类
@@ -60,7 +69,19 @@ export default defineConfig({
       },
     },
     {
-      files: ['src/{components,hooks}/**/*.{ts,tsx,js,jsx}'],
+      files: ['packages/vue-kit/**/*.{ts,tsx,js,jsx,vue}'],
+      plugins: ['vue'],
+      rules: {
+        'vue/no-multiple-slot-args': 'warn', // Restriction 分类
+        'vue/component-definition-name-casing': 'warn', // style 分类
+        'vue/prop-name-casing': 'warn', // style 分类
+        'vue/require-default-prop': 'warn', // style 分类
+        'vue/require-prop-types': 'warn', // style 分类
+        'vue/no-required-prop-with-default': 'warn', // Suspicious 分类
+      },
+    },
+    {
+      files: ['packages/react-kit/**/*.{ts,tsx,js,jsx}'],
       plugins: ['react'],
       rules: {
         'react/only-export-components': [
@@ -69,7 +90,21 @@ export default defineConfig({
             allowConstantExport: true,
           },
         ], // Restriction 分类
-        'react/react-compiler': 'warn', // Nursery 分类
+        // React Compiler 检查(oxlint v1.79.0 起由单条 react-compiler 拆分为 22 条细粒度规则):
+        // - correctness 类 12 条(refs、purity、immutability、set-state-in-render 等)无需在此配置,
+        //   由全局 categories.correctness: 'error' 自动启用
+        // - 以下为非 correctness 类,需显式开启:
+        'react/capitalized-calls': 'warn', // Suspicious
+        'react/hooks': 'warn', // Suspicious,与 rules-of-hooks 重叠,上游默认关闭
+        'react/memo-dependencies': 'warn', // Suspicious
+        'react/exhaustive-effect-dependencies': 'warn', // Suspicious
+        'react/incompatible-library': 'warn', // Suspicious
+        'react/todo': 'warn', // Restriction,React Compiler 暂不支持的语法/场景
+        'react/rule-suppression': 'warn', // Restriction
+        'react/unsupported-syntax': 'warn', // Restriction
+        'react/invariant': 'warn', // Restriction,编译器内部一致性检查,极少触发
+        'react/no-deriving-state-in-effects': 'warn', // Perf
+
         'react/no-array-index-key': 'warn', // Perf 分类
         'react/rules-of-hooks': 'deny', // Pedantic 分类
         'react/jsx-no-target-blank': 'deny', // Pedantic 分类
@@ -78,6 +113,18 @@ export default defineConfig({
         'react/no-unstable-nested-components': 'deny', // Suspicious 分类
         'react/no-namespace': 'deny', // Restriction 分类
         'react/require-render-return': 'deny', // Nursery 分类
+      },
+    },
+    {
+      // 构建/工具配置文件与脚本运行在 Node 环境，需要 node 全局变量（如 __dirname、process）
+      files: [
+        '**/*.config.{ts,js,mjs,mts}',
+        '**/vitest.config.base.ts',
+        '**/scripts/**/*.ts',
+        '**/tests/**/*.ts',
+      ],
+      env: {
+        node: true,
       },
     },
   ],
