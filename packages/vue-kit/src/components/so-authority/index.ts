@@ -2,6 +2,8 @@ import { type PropType, defineComponent } from 'vue';
 
 import { usePermission, type AuthorityProps } from './composables';
 
+export { type AuthorityProps };
+
 export default defineComponent({
   name: 'SoAuthority',
   props: {
