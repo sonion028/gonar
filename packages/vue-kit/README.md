@@ -1,8 +1,8 @@
 # @tonar/vue-kit
 
-`@tonar/vue-kit` 是 Tonar 的 Vue 3 组件包，当前提供权限渲染组件能力。
+`@tonar/vue-kit` 是 Tonar 的 Vue 3 组件和组合式函数包，提供权限渲染、异步操作锁和本地存储等能力。
 
-`@tonar/vue-kit` is Tonar's Vue 3 component package, currently focused on permission-based rendering.
+`@tonar/vue-kit` is Tonar's Vue 3 component and composables package for permission-based rendering, async action locking, and local storage.
 
 - ✅ 支持 Vue 3+
 - ✅ TypeScript 类型支持
@@ -21,9 +21,18 @@ yarn add @tonar/vue-kit
 
 ```vue
 <script setup lang="ts">
-import { SoAuthority } from '@tonar/vue-kit';
+import { SoAuthority } from '@tonar/vue-kit/components';
+import { useAsyncActionLock, useStorage } from '@tonar/vue-kit';
 
 const userPermissions = ['dashboard:view', 'dashboard:edit'];
+
+// 异步操作锁：提交中不可重复触发
+const [isPending, submit] = useAsyncActionLock(async () => {
+  await saveForm();
+});
+
+// 本地存储：支持 storage 事件同步
+const [theme] = useStorage({ key: 'theme', defaultValue: 'light' });
 </script>
 
 <template>
@@ -31,7 +40,7 @@ const userPermissions = ['dashboard:view', 'dashboard:edit'];
     :user-permissions="userPermissions"
     required-permissions="dashboard:view"
   >
-    <button>Search</button>
+    <button :disabled="isPending" @click="submit">Search ({{ theme }})</button>
   </SoAuthority>
 </template>
 ```
@@ -62,6 +71,17 @@ const requiredPermissions = (
     <span>Only admins can see this.</span>
   </SoAuthority>
 </template>
+```
+
+## 🔗 Composables / 组合式函数
+
+- `useAsyncActionLock`：异步操作锁，根据传入异步函数确定是否可再触发，并提供运行中状态
+- `useStorage`：支持事件同步的本地存储组合式函数
+
+## 📚 TypeScript tips / 类型导入提示
+
+```ts
+import type { AuthorityProps } from '@tonar/vue-kit';
 ```
 
 ## 📝 License / 许可证

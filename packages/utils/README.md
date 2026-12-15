@@ -1,8 +1,8 @@
 # @tonar/utils
 
-`@tonar/utils` 是 Tonar 的框架无关工具函数包，提供异步控制、事件、对象处理、浏览器下载、XHR fetch 和 RAf 定时器等能力。
+`@tonar/utils` 是 Tonar 的框架无关工具函数包，提供异步控制、事件、对象处理、浏览器下载、XHR fetch、轮询和 RAf 定时器等能力。
 
-`@tonar/utils` is Tonar's framework-agnostic utility package for async control, events, object helpers, browser downloads, XHR-based fetch, and RAf timers.
+`@tonar/utils` is Tonar's framework-agnostic utility package for async control, events, object helpers, browser downloads, XHR-based fetch, polling, and RAf timers.
 
 - ✅ TypeScript 类型支持
 - ✅ 仅支持 ESM（不支持 CommonJS）
@@ -22,6 +22,7 @@ yarn add @tonar/utils
 ```ts
 import {
   ConcurrencyController,
+  createPoller,
   debounce,
   fetchXHR,
   rAfInterval,
@@ -52,6 +53,7 @@ import {
 - `fetchXHR`：基于 XMLHttpRequest 的 fetch 实现，支持超时、取消请求、上传/下载进度回调
 - `browserNativeDownload`：浏览器原生下载，支持检测是否被浏览器拦截
 - `blobDownload`：Blob 下载
+- `createPoller`：创建轮询器，定时执行异步任务，支持立即刷新、结果订阅、重置与销毁
 - `rAfInterval`：基于 `requestAnimationFrame` 的定时器
 - `clearRAfInterval`：清除 RAf 定时器
 
